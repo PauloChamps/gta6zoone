@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gta6zoone.com.br/sitemap.xml
+Sitemap: https://www.gta6zoone.com.br/sitemap.xml
