@@ -10,14 +10,14 @@
 
   <link
     rel="icon"
-    type="image/webp"
-    href="../assets/images/branding/favicon.webp">
+    type="image/png"
+    href="../assets/images/branding/favicon.png">
 
-  <title>Mapa interativo de GTA 6: Vice City e Leonida | GTA6Zoone</title>
+  <title>Mapa de GTA 6: Vice City e Leonida | GTA6Zoone</title>
 
   <meta
     name="description"
-    content="Explore a estrutura do mapa interativo de GTA 6 no GTA6Zoone e conheça Vice City, Leonida Keys, Port Gellhorn, Ambrosia, Grassrivers e Mount Kalaga.">
+    content="Localize cidades, condados e aeroportos em Leonida. Pesquise pelo nome ou pela referência da grade e abra as fichas das seis regiões da Wiki.">
 
   <meta
     name="robots"
@@ -25,7 +25,7 @@
 
   <link
     rel="canonical"
-    href="https://gta6zoone.com.br/mapa/">
+    href="https://www.gta6zoone.com.br/mapa/">
 
 
 
@@ -37,19 +37,19 @@
 
   <meta
     property="og:title"
-    content="Mapa interativo de GTA 6: Vice City e Leonida | GTA6Zoone">
+    content="Mapa de GTA 6: Vice City e Leonida | GTA6Zoone">
 
   <meta
     property="og:description"
-    content="Explore a estrutura do mapa interativo de GTA VI e as regiões de Leonida oficialmente apresentadas pela Rockstar Games.">
+    content="Localize cidades, condados e aeroportos em Leonida. Pesquise pelo nome ou pela referência da grade e abra as fichas das seis regiões da Wiki.">
 
   <meta
     property="og:url"
-    content="https://gta6zoone.com.br/mapa/">
+    content="https://www.gta6zoone.com.br/mapa/">
 
   <meta
     property="og:image"
-    content="https://gta6zoone.com.br/assets/images/branding/banner01.webp">
+    content="https://www.gta6zoone.com.br/assets/images/branding/banner01.webp">
 
   <meta
     property="og:image:alt"
@@ -61,22 +61,21 @@
 
   <meta
     name="twitter:title"
-    content="Mapa interativo de GTA 6: Vice City e Leonida | GTA6Zoone">
+    content="Mapa de GTA 6: Vice City e Leonida | GTA6Zoone">
 
   <meta
     name="twitter:description"
-    content="Estrutura do mapa interativo de GTA VI e regiões de Leonida oficialmente apresentadas pela Rockstar Games.">
+    content="Localize cidades, condados e aeroportos em Leonida. Pesquise pelo nome ou pela referência da grade e abra as fichas das seis regiões da Wiki.">
 
   <meta
     name="twitter:image"
-    content="https://gta6zoone.com.br/assets/images/branding/banner01.webp">
+    content="https://www.gta6zoone.com.br/assets/images/branding/banner01.webp">
 
   <meta
     name="twitter:image:alt"
     content="GTA6Zoone — mapa interativo de GTA 6">
 
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4434635049222289"
-       crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4434635049222289">
 
 
 
@@ -681,6 +680,34 @@
 
     }
 
+  /* A grade e os pontos usam a mesma proporção da imagem. */
+.map-page #controles-mapa[hidden] {display:none}
+.map-page .map-toolbar {align-items:end;gap:1rem}
+.map-page .map-layout {min-width:0;align-items:start;grid-template-columns:minmax(0,1fr)}
+.map-page .map-filters {display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
+.map-page .map-viewport {
+  width:100%;max-width:560px;aspect-ratio:1122/1536;min-height:0;
+  touch-action:pan-y pinch-zoom;margin:auto;align-self:start;user-select:none
+}
+.map-page .map-viewport.ampliado {cursor:grab;touch-action:none}
+.map-page .map-viewport.ampliado:active {cursor:grabbing}
+.map-page .map-canvas {width:100%;height:100%;max-width:none;transform-origin:0 0}
+.map-page .map-base {width:100%;height:100%;max-width:none;pointer-events:none}
+.map-page .map-pin {width:22px;height:22px;border-width:2px;box-shadow:0 1px 5px #09051b;scale:var(--inverso,1);padding:0}
+.map-page .map-pin[aria-pressed=true] {background:#ffc333;z-index:3;outline:3px solid #211335}
+.map-page .map-pin:focus-visible {outline:3px solid #211335;z-index:4}
+.map-page .map-detail {min-width:0;overflow-wrap:anywhere;scroll-margin-top:85px}
+.map-page .map-detail h2 {font-size:clamp(1.28rem,3vw,1.66rem)}
+.map-page .map-results {display:grid;max-height:305px;overflow:auto;gap:.35rem}
+.map-page .map-results button {text-align:left;background:var(--color-bg-secondary);color:var(--color-text);border:1px solid var(--color-border);padding:.65rem;border-radius:var(--radius-small)}
+.map-page .map-results button[aria-pressed=true] {border-color:var(--color-pink)}
+.map-page .map-results button[hidden] {display:none}
+.map-page .map-controls {flex-wrap:wrap}
+.map-page .map-toolbar .map-search {min-width:0}
+@media(min-width:850px) {.map-page .map-layout {grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr)}}
+@media(max-width:600px) {.map-page .interactive-map-shell {padding:.6rem}.map-page .map-controls .btn {padding:.62rem}.map-page .map-pin {height:17px;width:17px}}
+
+#controles-mapa{scroll-margin-top:85px}
   </style>
 
 
@@ -690,68 +717,68 @@
   ========================================================= -->
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://gta6zoone.com.br/#organization",
-        "name": "GTA6Zoone",
-        "url": "https://gta6zoone.com.br/",
-        "sameAs": [
-          "https://www.instagram.com/gta6zoone/",
-          "https://www.youtube.com/channel/UCR-PxT2Lt8Pte8I_f_zdtDg"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://gta6zoone.com.br/#website",
-        "url": "https://gta6zoone.com.br/",
-        "name": "GTA6Zoone",
-        "inLanguage": "pt-BR",
-        "publisher": {
-          "@id": "https://gta6zoone.com.br/#organization"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://gta6zoone.com.br/mapa/#webpage",
-        "url": "https://gta6zoone.com.br/mapa/",
-        "name": "Mapa interativo de GTA 6: Vice City e Leonida",
-        "description": "Estrutura do mapa interativo GTA6Zoone e regiões de Leonida oficialmente apresentadas em Grand Theft Auto VI.",
-        "inLanguage": "pt-BR",
-        "dateModified": "2026-09-11",
-        "isPartOf": {
-          "@id": "https://gta6zoone.com.br/#website"
-        },
-        "about": {
-          "@type": "VideoGame",
-          "name": "Grand Theft Auto VI"
-        },
-        "breadcrumb": {
-          "@id": "https://gta6zoone.com.br/mapa/#breadcrumb"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://gta6zoone.com.br/mapa/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Início",
-            "item": "https://gta6zoone.com.br/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Mapa interativo",
-            "item": "https://gta6zoone.com.br/mapa/"
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.gta6zoone.com.br/#organization",
+      "name": "GTA6Zoone",
+      "url": "https://www.gta6zoone.com.br/",
+      "sameAs": [
+        "https://www.instagram.com/gta6zoone/",
+        "https://www.youtube.com/channel/UCR-PxT2Lt8Pte8I_f_zdtDg"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.gta6zoone.com.br/#website",
+      "url": "https://www.gta6zoone.com.br/",
+      "name": "GTA6Zoone",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://www.gta6zoone.com.br/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.gta6zoone.com.br/mapa/#webpage",
+      "url": "https://www.gta6zoone.com.br/mapa/",
+      "name": "Mapa de GTA 6: Vice City e Leonida",
+      "description": "Localize cidades, condados e aeroportos em Leonida. Pesquise pelo nome ou pela referência da grade e abra as fichas das seis regiões da Wiki.",
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-12-20",
+      "isPartOf": {
+        "@id": "https://www.gta6zoone.com.br/#website"
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Grand Theft Auto VI"
+      },
+      "breadcrumb": {
+        "@id": "https://www.gta6zoone.com.br/mapa/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.gta6zoone.com.br/mapa/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.gta6zoone.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mapa interativo",
+          "item": "https://www.gta6zoone.com.br/mapa/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 
 
@@ -764,6 +791,17 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/map.js" defer></script>
 
+  <link rel="stylesheet" href="../assets/css/menu.css">
+  <style>
+    .consulta p,.consulta li{line-height:1.75}
+    .consulta li{margin-block:.65rem}
+    .consulta a:not(.btn){text-decoration:underline;text-underline-offset:.2em}
+    .consulta ol,.consulta ul{padding-inline-start:1.4rem}
+    .consulta :first-child{margin-top:0}
+    .consulta .control{display:block;width:100%;margin-top:.4rem}
+    .consulta .btn{white-space:normal;text-align:center}
+    .consulta:target{scroll-margin-top:90px}
+  </style>
 </head>
 
 
@@ -803,543 +841,16 @@
      HEADER
 ========================================================= -->
 
-<header class="site-header">
-
+<header class="site-header" data-site-menu>
   <div class="container header-inner">
-
-
-
-    <!-- MARCA -->
-
-    <a
-      class="brand"
-      href="../index.html"
-      aria-label="GTA6Zoone — início">
-
-      <span class="brand-text">
-        GTA6ZOONE
-      </span>
-
-    </a>
-
-
-
-    <!-- ==================================================
-         MENU DESKTOP
-    ================================================== -->
-
-    <nav
-      class="desktop-nav"
-      aria-label="Navegação principal">
-
-
-
-      <a href="../index.html">
-        INÍCIO
-      </a>
-
-
-
-      <a href="../gta-6/index.html">
-        GTA 6
-      </a>
-
-
-
-      <!-- ONLINE -->
-
-      <div class="dropdown">
-
-        <button
-          type="button"
-          aria-haspopup="true"
-          aria-expanded="false">
-
-          ONLINE ▾
-
-        </button>
-
-
-
-        <div class="dropdown-menu">
-
-          <a href="#">
-            Hub Online
-          </a>
-
-          <a href="#">
-            Missões Online
-          </a>
-
-          <a href="#">
-            Veículos Online
-          </a>
-
-          <a href="#">
-            Armas Online
-          </a>
-
-          <a href="#">
-            Propriedades Online
-          </a>
-
-          <a href="#">
-            Negócios
-          </a>
-
-          <a href="#">
-            Atividades Online
-          </a>
-
-          <a href="#">
-            Eventos
-          </a>
-
-          <a href="#">
-            Atualizações
-          </a>
-
-          <a href="#">
-            Guias Online
-          </a>
-
-        </div>
-
-      </div>
-
-
-
-      <a href="../noticias/index.html">
-        NOTÍCIAS
-      </a>
-
-
-
-      <a
-        href="../mapa/index.html"
-        aria-current="page">
-        MAPA
-      </a>
-
-
-
-      <!-- WIKI -->
-
-      <div class="dropdown">
-
-        <button
-          type="button"
-          aria-haspopup="true"
-          aria-expanded="false">
-
-          WIKI ▾
-
-        </button>
-
-
-
-        <div class="dropdown-menu">
-
-          <a href="../personagens/index.html">
-            Personagens
-          </a>
-
-          <a href="../veiculos/index.html">
-            Veículos
-          </a>
-
-          <a href="../armas/index.html">
-            Armas
-          </a>
-
-          <a href="../missoes/index.html">
-            Missões
-          </a>
-
-          <a href="../locais/index.html">
-            Locais
-          </a>
-
-          <a href="../propriedades/index.html">
-            Propriedades
-          </a>
-
-          <a href="../atividades/index.html">
-            Atividades
-          </a>
-
-          <a href="../colecionaveis/index.html">
-            Colecionáveis
-          </a>
-
-        </div>
-
-      </div>
-
-
-
-      <!-- GUIAS -->
-
-      <div class="dropdown">
-
-        <button
-          type="button"
-          aria-haspopup="true"
-          aria-expanded="false">
-
-          GUIAS ▾
-
-        </button>
-
-
-
-        <div class="dropdown-menu">
-
-          <a href="../guias/iniciantes/index.html">
-            Iniciantes
-          </a>
-
-          <a href="../guias/dinheiro/index.html">
-            Dinheiro
-          </a>
-
-          <a href="../guias/missoes/index.html">
-            Missões
-          </a>
-
-          <a href="../guias/veiculos/index.html">
-            Veículos
-          </a>
-
-          <a href="../guias/armas/index.html">
-            Armas
-          </a>
-
-          <a href="../guias/segredos/index.html">
-            Segredos
-          </a>
-
-          <a href="../guias/easter-eggs/index.html">
-            Easter Eggs
-          </a>
-
-          <a href="../guias/guia-100/index.html">
-            Guia 100%
-          </a>
-
-        </div>
-
-      </div>
-
-
-
-      <a href="../buscar/index.html">
-        PESQUISAR
-      </a>
-
-
-
+    <a class="brand" href="../index.html" aria-label="GTA6Zoone — início"><span class="brand-text">GTA6ZOONE</span></a>
+    <nav class="nav-reserva" aria-label="Navegação essencial">
+      <a href="../wiki/index.html">Wiki</a>
+      <a href="../mapa/index.html">Mapa</a>
+      <a href="../buscar/index.html">Buscar</a>
     </nav>
-
-
-
-    <!-- BOTÃO MOBILE -->
-
-    <button
-      type="button"
-      class="menu-button"
-      data-menu-open
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      aria-label="Abrir menu">
-
-      ☰
-
-    </button>
-
-
-
   </div>
-
 </header>
-
-
-
-<!-- =========================================================
-     MENU MOBILE
-========================================================= -->
-
-<div class="mobile-overlay"></div>
-
-
-
-<aside
-  class="mobile-menu"
-  id="mobile-menu"
-  aria-label="Menu mobile"
-  aria-hidden="true">
-
-
-
-  <div class="mobile-menu-head">
-
-    <strong>
-      GTA6ZOONE
-    </strong>
-
-    <button
-      type="button"
-      class="close-menu"
-      data-menu-close
-      aria-label="Fechar menu">
-
-      ×
-
-    </button>
-
-  </div>
-
-
-
-  <nav class="mobile-links">
-
-
-
-    <a href="../index.html">
-      Início
-    </a>
-
-
-
-    <a href="../gta-6/index.html">
-      GTA 6
-    </a>
-
-
-
-    <!-- ONLINE MOBILE -->
-
-    <button
-      type="button"
-      class="submenu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-online">
-
-      Online +
-
-    </button>
-
-
-
-    <div
-      class="mobile-submenu"
-      id="mobile-online">
-
-      <a href="#">
-        Hub Online
-      </a>
-
-      <a href="#">
-        Missões Online
-      </a>
-
-      <a href="#">
-        Veículos Online
-      </a>
-
-      <a href="#">
-        Armas Online
-      </a>
-
-      <a href="#">
-        Propriedades Online
-      </a>
-
-      <a href="#">
-        Negócios
-      </a>
-
-      <a href="#">
-        Atividades Online
-      </a>
-
-      <a href="#">
-        Eventos
-      </a>
-
-      <a href="#">
-        Atualizações
-      </a>
-
-      <a href="#">
-        Guias Online
-      </a>
-
-    </div>
-
-
-
-    <a href="../noticias/index.html">
-      Notícias
-    </a>
-
-
-
-    <a
-      href="../mapa/index.html"
-      aria-current="page">
-      Mapa
-    </a>
-
-
-
-    <!-- WIKI MOBILE -->
-
-    <button
-      type="button"
-      class="submenu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-wiki">
-
-      Wiki +
-
-    </button>
-
-
-
-    <div
-      class="mobile-submenu"
-      id="mobile-wiki">
-
-      <a href="../personagens/index.html">
-        Personagens
-      </a>
-
-      <a href="../veiculos/index.html">
-        Veículos
-      </a>
-
-      <a href="../armas/index.html">
-        Armas
-      </a>
-
-      <a href="../missoes/index.html">
-        Missões
-      </a>
-
-      <a href="../locais/index.html">
-        Locais
-      </a>
-
-      <a href="../propriedades/index.html">
-        Propriedades
-      </a>
-
-      <a href="../atividades/index.html">
-        Atividades
-      </a>
-
-      <a href="../colecionaveis/index.html">
-        Colecionáveis
-      </a>
-
-    </div>
-
-
-
-    <!-- GUIAS MOBILE -->
-
-    <button
-      type="button"
-      class="submenu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-guias">
-
-      Guias +
-
-    </button>
-
-
-
-    <div
-      class="mobile-submenu"
-      id="mobile-guias">
-
-      <a href="../guias/iniciantes/index.html">
-        Iniciantes
-      </a>
-
-      <a href="../guias/dinheiro/index.html">
-        Dinheiro
-      </a>
-
-      <a href="../guias/missoes/index.html">
-        Missões
-      </a>
-
-      <a href="../guias/veiculos/index.html">
-        Veículos
-      </a>
-
-      <a href="../guias/armas/index.html">
-        Armas
-      </a>
-
-      <a href="../guias/segredos/index.html">
-        Segredos
-      </a>
-
-      <a href="../guias/easter-eggs/index.html">
-        Easter Eggs
-      </a>
-
-      <a href="../guias/guia-100/index.html">
-        Guia 100%
-      </a>
-
-    </div>
-
-
-
-    <a href="../buscar/index.html">
-      Buscar
-    </a>
-
-
-
-  </nav>
-
-
-
-  <!-- REDES SOCIAIS MOBILE -->
-
-  <div class="social-placeholders">
-
-    <a
-      href="https://www.instagram.com/gta6zoone/"
-      target="_blank"
-      rel="noopener noreferrer">
-
-      Instagram
-
-    </a>
-
-    ·
-
-    <a
-      href="https://www.youtube.com/channel/UCR-PxT2Lt8Pte8I_f_zdtDg"
-      target="_blank"
-      rel="noopener noreferrer">
-
-      YouTube
-
-    </a>
-
-  </div>
-
-
-
-</aside>
 
 
 
@@ -1350,12 +861,6 @@
 <main
   id="conteudo"
   class="map-page">
-
-
-
-<!-- =========================================================
-     INTRO
-========================================================= -->
 
 <section class="page-intro map-intro">
 
@@ -1391,22 +896,9 @@
         Mapa interativo de GTA 6
       </h1>
 
-      <p class="lede">
+      <p class="lede">Localize cidades, condados e aeroportos em Leonida. Pesquise pelo nome ou pela referência da grade e abra as fichas das seis regiões da Wiki.</p>
 
-        Uma ferramenta preparada para reunir locais,
-        missões, propriedades, atividades e outros
-        pontos de interesse de Grand Theft Auto VI.
-
-      </p>
-
-      <p>
-
-        O mapa do GTA6Zoone poderá ser expandido conforme
-        novas regiões e informações forem oficialmente
-        conhecidas e, principalmente, após o lançamento
-        de GTA VI.
-
-      </p>
+      <p>O mapa combina o pôster de Leonida com referências do GTA6Zoone. Use + e − para ampliar e reduzir. Com o mapa ampliado, arraste ou use as setas. No computador, Shift + roda também altera o zoom.</p>
 
     </div>
 
@@ -1415,17 +907,10 @@
     <div class="map-notice">
 
       <strong>
-        Mapa em desenvolvimento
+        Como interpretar os pontos
       </strong>
 
-      <p>
-
-        A área abaixo é uma estrutura interativa preparada
-        para o futuro mapa do jogo. Ela não pretende representar
-        neste momento a geografia completa ou as posições reais
-        de todos os locais de GTA VI.
-
-      </p>
+      <p>As posições são aproximadas e indicam regiões, não portas, itens ou locais garantidos de aparecimento de veículos. Use “Redefinir” para voltar ao mapa inteiro.</p>
 
     </div>
 
@@ -1435,481 +920,67 @@
 
 </section>
 
-
-
-<!-- =========================================================
-     MAPA INTERATIVO
-========================================================= -->
-
-<section class="section interactive-map-section">
-
+<section class="section interactive-map-section" aria-label="Consulta do mapa">
   <div class="container map-block">
-
-
-
-    <div class="map-heading">
-
-      <span class="eyebrow">
-        MAPA GTA VI
-      </span>
-
-      <h2>
-        Explore o mapa
-      </h2>
-
-      <p class="muted">
-
-        Use a pesquisa, filtros e controles de zoom
-        para navegar pelos marcadores que estiverem disponíveis.
-
-      </p>
-
-    </div>
-
-
-
+    <span id="lummox" style="scroll-margin-top:85px"></span>
+<span id="kelly" style="scroll-margin-top:85px"></span>
+<span id="leonard" style="scroll-margin-top:85px"></span>
+<span id="vice-dale" style="scroll-margin-top:85px"></span>
+<span id="mariana" style="scroll-margin-top:85px"></span>
+<span id="vice-city" style="scroll-margin-top:85px"></span>
+<span id="vice-beach" style="scroll-margin-top:85px"></span>
+<span id="port-gellhorn" style="scroll-margin-top:85px"></span>
+<span id="ambrosia" style="scroll-margin-top:85px"></span>
+<span id="grassrivers" style="scroll-margin-top:85px"></span>
+<span id="mount-kalaga" style="scroll-margin-top:85px"></span>
+<span id="leonida-keys" style="scroll-margin-top:85px"></span>
+<span id="bonanza" style="scroll-margin-top:85px"></span>
+<span id="grayson" style="scroll-margin-top:85px"></span>
+<span id="millport" style="scroll-margin-top:85px"></span>
+<span id="waning-sands" style="scroll-margin-top:85px"></span>
+<span id="belville" style="scroll-margin-top:85px"></span>
+<span id="draper-island" style="scroll-margin-top:85px"></span>
+<span id="capri" style="scroll-margin-top:85px"></span>
+<span id="hamlet" style="scroll-margin-top:85px"></span>
+<span id="watson-bay" style="scroll-margin-top:85px"></span>
+<span id="key-lento" style="scroll-margin-top:85px"></span>
+<span id="southwind" style="scroll-margin-top:85px"></span>
+<span id="mile-zero" style="scroll-margin-top:85px"></span>
+<span id="vcia" style="scroll-margin-top:85px"></span>
     <div class="interactive-map-shell">
-
-
-
-      <!-- TOOLBAR -->
-
-      <div class="map-toolbar">
-
-
-
+      <div class="map-toolbar" id="controles-mapa" hidden>
         <div class="map-search">
-
-          <input
-            class="control"
-            data-map-search
-            type="search"
-            aria-label="Pesquisar no mapa"
-            placeholder="Pesquisar marcador"
-            autocomplete="off">
-
+          <label for="consulta-mapa">Pesquisar no mapa</label>
+          <input type="search" class="control" id="consulta-mapa" data-map-search placeholder="Ex.: Vice City, Grayson, VCIA">
         </div>
-
-
-
         <div class="map-controls">
-
-          <button
-            class="btn filter-drawer-button"
-            type="button"
-            data-map-filters-toggle
-            aria-controls="map-filters"
-            aria-expanded="false">
-
-            Filtros
-
-          </button>
-
-
-
-          <button
-            class="btn btn-secondary"
-            type="button"
-            data-zoom-in
-            aria-label="Ampliar mapa"
-            title="Ampliar">
-
-            ＋
-
-          </button>
-
-
-
-          <button
-            class="btn btn-secondary"
-            type="button"
-            data-zoom-out
-            aria-label="Reduzir mapa"
-            title="Reduzir">
-
-            −
-
-          </button>
-
-
-
-          <button
-            class="btn btn-secondary"
-            type="button"
-            data-map-reset>
-
-            Resetar
-
-          </button>
-
+          <button type="button" class="btn" aria-label="Ampliar mapa" data-zoom-in>+</button>
+          <button type="button" class="btn" aria-label="Reduzir mapa" data-zoom-out>−</button>
+          <button type="button" class="btn btn-secondary" data-map-reset>Redefinir</button>
         </div>
-
-
-
       </div>
-
-
-
-      <!-- FILTROS -->
-
-      <div
-        class="map-filters"
-        id="map-filters">
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="locais"
-          aria-pressed="false">
-
-          Locais
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="missoes"
-          aria-pressed="false">
-
-          Missões
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="veiculos"
-          aria-pressed="false">
-
-          Veículos
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="armas"
-          aria-pressed="false">
-
-          Armas
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="lojas"
-          aria-pressed="false">
-
-          Lojas
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="propriedades"
-          aria-pressed="false">
-
-          Propriedades
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="atividades"
-          aria-pressed="false">
-
-          Atividades
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="colecionaveis"
-          aria-pressed="false">
-
-          Colecionáveis
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="easter-eggs"
-          aria-pressed="false">
-
-          Easter Eggs
-
-        </button>
-
-
-
-        <button
-          class="filter"
-          type="button"
-          data-map-category="segredos"
-          aria-pressed="false">
-
-          Segredos
-
-        </button>
-
-
-
-      </div>
-
-
-
-      <!-- MAPA -->
-
+      <div class="map-filters" id="map-filters" role="group" aria-label="Tipo de ponto"></div>
       <div class="map-layout">
-
-
-
-        <div
-          class="map-viewport"
-          aria-label="Área do mapa interativo de GTA VI">
-
-
-
+        <div class="map-viewport" aria-label="Mapa de Leonida. Amplie para arrastar ou use as setas." role="group" tabindex="0">
           <div class="map-canvas">
-
-
-
-            <div class="map-placeholder">
-
-
-
-              <div class="map-placeholder-content">
-
-
-
-                <div class="map-placeholder-inner">
-
-                  <span class="map-placeholder-icon">
-                    ◉
-                  </span>
-
-                  <strong>
-                    Mapa de GTA VI
-                  </strong>
-
-                  <p>
-
-                    A base definitiva do mapa poderá ser inserida aqui
-                    sem exigir mudanças no sistema de pins, filtros,
-                    zoom e navegação.
-
-                  </p>
-
-                </div>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
+            <img class="map-base" alt="Mapa de Leonida: Lummox ao norte, Port Gellhorn a oeste, Vice City a leste e as Keys ao sul." src="../assets/images/mapa/mapa-leonida-oficial.jpg" width="1122" height="1536" draggable="false" fetchpriority="high">
           </div>
-
-
-
         </div>
-
-
-
-        <!-- DETALHES -->
-
-        <aside
-          class="map-detail"
-          data-map-detail
-          aria-live="polite">
-
-
-
-          <div class="map-detail-status">
-
-            <span class="badge">
-              MAPA
-            </span>
-
+        <div class="map-detail">
+          <div data-map-detail aria-live="polite">
+            <h2>Como se orientar</h2>
+            <p>As letras identificam linhas e os números identificam colunas. Cruze a linha G com a coluna 7 para localizar Vice City.</p>
           </div>
-
-
-
-          <h2>
-            Detalhes
-          </h2>
-
-
-
-          <p class="muted">
-
-            Selecione um marcador no mapa para visualizar
-            suas informações, quando houver marcadores disponíveis.
-
-          </p>
-
-
-
-        </aside>
-
-
-
+          <p><a class="btn btn-secondary" href="../assets/images/mapa/mapa-leonida-oficial.jpg" target="_blank" rel="noopener">Ver imagem inteira ↗</a></p>
+          <p class="muted" id="map-summary" role="status"></p>
+          <div class="map-results" aria-label="Locais no mapa" role="group"></div>
+        </div>
       </div>
-
-
-
     </div>
-
-
-
+    <p class="muted">Base cartográfica: pôster de Leonida, Rockstar Games. <a href="https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available" target="_blank" rel="noopener noreferrer">Anúncio e informações sobre o mapa</a>. Os marcadores e as referências da grade são uma leitura do GTA6Zoone.</p>
   </div>
-
 </section>
 
-
-
-<!-- =========================================================
-     RECURSOS DO MAPA
-========================================================= -->
-
-<section class="section map-features-section">
-
-  <div class="container map-block">
-
-
-
-    <div class="map-heading">
-
-      <span class="eyebrow">
-        FERRAMENTA
-      </span>
-
-      <h2>
-        Como o mapa poderá funcionar
-      </h2>
-
-      <p class="muted">
-
-        A estrutura foi preparada para crescer junto
-        com a enciclopédia do GTA6Zoone.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="map-feature-grid">
-
-
-
-      <article class="map-feature-card">
-
-        <span class="eyebrow">
-          MARCADORES
-        </span>
-
-        <h3>
-          Pins interativos
-        </h3>
-
-        <p>
-
-          Cada ponto poderá abrir informações sobre
-          o local, atividade, missão ou conteúdo
-          relacionado.
-
-        </p>
-
-      </article>
-
-
-
-      <article class="map-feature-card">
-
-        <span class="eyebrow">
-          FILTROS
-        </span>
-
-        <h3>
-          Encontre o que procura
-        </h3>
-
-        <p>
-
-          Os marcadores poderão ser organizados por
-          categorias para facilitar a exploração
-          do mapa.
-
-        </p>
-
-      </article>
-
-
-
-      <article class="map-feature-card">
-
-        <span class="eyebrow">
-          NAVEGAÇÃO
-        </span>
-
-        <h3>
-          Zoom e movimento
-        </h3>
-
-        <p>
-
-          O sistema foi preparado para permitir
-          aproximação e movimentação pelo mapa
-          em computador e dispositivos móveis.
-
-        </p>
-
-      </article>
-
-
-
-    </div>
-
-
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     REGIÕES
-========================================================= -->
 
 <section class="section">
 
@@ -2142,260 +1213,6 @@
   </div>
 
 </section>
-
-
-
-<!-- =========================================================
-     CATEGORIAS CONECTADAS
-========================================================= -->
-
-<section class="section map-features-section">
-
-  <div class="container map-block">
-
-
-
-    <div class="map-heading">
-
-      <span class="eyebrow">
-        CONECTADO À WIKI
-      </span>
-
-      <h2>
-        O que poderá aparecer no mapa
-      </h2>
-
-      <p class="muted">
-
-        O mapa poderá ser conectado às diferentes áreas
-        da enciclopédia GTA6Zoone conforme os dados
-        forem sendo verificados.
-
-      </p>
-
-    </div>
-
-
-
-    <div class="map-category-grid">
-
-
-
-      <a
-        class="map-category-card"
-        href="../locais/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Locais
-        </h3>
-
-        <p>
-          Cidades, regiões e pontos de interesse.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../missoes/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Missões
-        </h3>
-
-        <p>
-          Pontos relacionados às missões, quando puderem ser verificados.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../propriedades/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Propriedades
-        </h3>
-
-        <p>
-          Casas, negócios e outros imóveis, quando confirmados.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../atividades/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Atividades
-        </h3>
-
-        <p>
-          Eventos, passatempos e atividades que puderem ser localizados.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../colecionaveis/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Colecionáveis
-        </h3>
-
-        <p>
-          Itens especiais, caso existam e possam ser verificados.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../guias/easter-eggs/index.html">
-
-        <span class="eyebrow">
-          GUIAS
-        </span>
-
-        <h3>
-          Easter Eggs
-        </h3>
-
-        <p>
-          Referências e descobertas que puderem ser confirmadas.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../guias/segredos/index.html">
-
-        <span class="eyebrow">
-          GUIAS
-        </span>
-
-        <h3>
-          Segredos
-        </h3>
-
-        <p>
-          Locais e descobertas escondidas que forem verificadas.
-        </p>
-
-      </a>
-
-
-
-      <a
-        class="map-category-card"
-        href="../veiculos/index.html">
-
-        <span class="eyebrow">
-          WIKI
-        </span>
-
-        <h3>
-          Veículos
-        </h3>
-
-        <p>
-          Veículos e pontos relacionados, quando houver localização verificável.
-        </p>
-
-      </a>
-
-
-
-    </div>
-
-
-
-  </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     NOTA EDITORIAL
-========================================================= -->
-
-<section class="section">
-
-  <div class="container map-block">
-
-
-
-    <div class="map-editorial">
-
-      <span class="eyebrow">
-        TRANSPARÊNCIA
-      </span>
-
-      <h2>
-        Sobre a precisão do mapa
-      </h2>
-
-      <p>
-
-        O GTA6Zoone diferencia informações oficialmente
-        confirmadas de reconstruções, rumores e interpretações
-        da comunidade.
-
-      </p>
-
-      <p class="muted">
-
-        Marcadores e posições não serão apresentados como
-        localizações oficiais quando não houver informação
-        suficiente para confirmá-los.
-
-      </p>
-
-    </div>
-
-
-
-  </div>
-
-</section>
-
-
 
 </main>
 
