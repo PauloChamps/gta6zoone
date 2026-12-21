@@ -1,1 +1,235 @@
-[]
+[
+  {
+    "id": "lummox",
+    "nome": "Lummox County",
+    "categoria": "condados",
+    "x": 49.38,
+    "y": 19.4,
+    "grade": "C5",
+    "descricao": "Norte de Leonida. Compare Bonanza no alto da grade com o parque de Mount Kalaga logo abaixo."
+  },
+  {
+    "id": "kelly",
+    "nome": "Kelly County",
+    "categoria": "condados",
+    "x": 41.27,
+    "y": 39.58,
+    "grade": "F4",
+    "descricao": "A oeste de Ambrosia. Use o entroncamento das vias 404 e 62 como referência visual."
+  },
+  {
+    "id": "leonard",
+    "nome": "Leonard County",
+    "categoria": "condados",
+    "x": 69.79,
+    "y": 36.0,
+    "grade": "E7",
+    "descricao": "Área entre o lago e a costa leste. Waning Sands fica a nordeste do nome do condado no mapa."
+  },
+  {
+    "id": "vice-dale",
+    "nome": "Vice-Dale County",
+    "categoria": "condados",
+    "x": 69.7,
+    "y": 57.23,
+    "grade": "H7",
+    "descricao": "A legenda do condado fica a leste da pista do VCIA e ao sul do centro de Vice City."
+  },
+  {
+    "id": "mariana",
+    "nome": "Mariana County",
+    "categoria": "condados",
+    "x": 40.64,
+    "y": 73.44,
+    "grade": "J4",
+    "descricao": "Na parte sul, localize Watson Bay e siga para baixo na grade, em direção às ilhas."
+  },
+  {
+    "id": "vice-city",
+    "nome": "Vice City",
+    "categoria": "locais",
+    "x": 66.58,
+    "y": 51.56,
+    "grade": "G7",
+    "descricao": "Procure o núcleo urbano acima de Downtown. Para distinguir a cidade da faixa de praia, observe os canais à direita.",
+    "url": "locais/vice-city/index.html"
+  },
+  {
+    "id": "vice-beach",
+    "nome": "Vice Beach",
+    "categoria": "locais",
+    "x": 84.58,
+    "y": 49.09,
+    "grade": "G8",
+    "descricao": "Faixa urbana à beira do Atlântico, a leste das ilhas entre a praia e o centro."
+  },
+  {
+    "id": "port-gellhorn",
+    "nome": "Port Gellhorn",
+    "categoria": "locais",
+    "x": 30.48,
+    "y": 35.55,
+    "grade": "E3",
+    "descricao": "Costa oeste, ao sul de Draper Island. Reconheça o porto pela enseada junto ao traçado da 404.",
+    "url": "locais/port-gellhorn/index.html"
+  },
+  {
+    "id": "ambrosia",
+    "nome": "Ambrosia",
+    "categoria": "locais",
+    "x": 55.08,
+    "y": 35.68,
+    "grade": "E5",
+    "descricao": "No interior, encontre a estrada 35 a sudoeste do lago. O nome da cidade aparece perto da margem.",
+    "url": "locais/ambrosia/index.html"
+  },
+  {
+    "id": "grassrivers",
+    "nome": "Grassrivers",
+    "categoria": "locais",
+    "x": 44.74,
+    "y": 65.89,
+    "grade": "I5",
+    "descricao": "A oeste de Hamlet e acima de Watson Bay, a área se destaca pelos canais entre as zonas verdes.",
+    "url": "locais/grassrivers/index.html"
+  },
+  {
+    "id": "mount-kalaga",
+    "nome": "Mount Kalaga National Park",
+    "categoria": "locais",
+    "x": 49.02,
+    "y": 22.66,
+    "grade": "C5",
+    "descricao": "Parque no norte de Leonida, entre Grayson e Millport, acima da rodovia 297.",
+    "url": "locais/mount-kalaga/index.html"
+  },
+  {
+    "id": "leonida-keys",
+    "nome": "Leonida Keys",
+    "categoria": "locais",
+    "x": 46.17,
+    "y": 87.83,
+    "grade": "L5",
+    "descricao": "Referência do arquipélago na parte inferior do mapa. A estrada 1A liga a área de Southwind a Key Lento.",
+    "url": "locais/leonida-keys/index.html"
+  },
+  {
+    "id": "bonanza",
+    "nome": "Bonanza",
+    "categoria": "locais",
+    "x": 47.77,
+    "y": 14.13,
+    "grade": "B5",
+    "descricao": "Acima da inscrição Lummox County, perto das ilhas do norte."
+  },
+  {
+    "id": "grayson",
+    "nome": "Grayson",
+    "categoria": "locais",
+    "x": 37.61,
+    "y": 21.68,
+    "grade": "C4",
+    "descricao": "No noroeste, entre a baía e a via 628. Fica a oeste de Mount Kalaga."
+  },
+  {
+    "id": "millport",
+    "nome": "Millport",
+    "categoria": "locais",
+    "x": 66.04,
+    "y": 22.79,
+    "grade": "C7",
+    "descricao": "Cidade na costa nordeste, a leste de Mount Kalaga e a norte da 297."
+  },
+  {
+    "id": "waning-sands",
+    "nome": "Waning Sands",
+    "categoria": "locais",
+    "x": 74.24,
+    "y": 32.16,
+    "grade": "E7",
+    "descricao": "Na costa leste, acompanhe a via 97 a partir do norte, antes de chegar a Belville."
+  },
+  {
+    "id": "belville",
+    "nome": "Belville",
+    "categoria": "locais",
+    "x": 65.86,
+    "y": 39.65,
+    "grade": "F7",
+    "descricao": "Abaixo da legenda de Leonard County, entre a 35 e a 97, ao norte da via 62."
+  },
+  {
+    "id": "draper-island",
+    "nome": "Draper Island",
+    "categoria": "locais",
+    "x": 24.33,
+    "y": 29.69,
+    "grade": "D3",
+    "descricao": "Ilha ligada à costa a noroeste de Port Gellhorn. Observe as duas conexões com o continente."
+  },
+  {
+    "id": "capri",
+    "nome": "Capri",
+    "categoria": "locais",
+    "x": 29.06,
+    "y": 52.6,
+    "grade": "G3",
+    "descricao": "Na costa oeste, junto à via 183, perto da ligação com a 404."
+  },
+  {
+    "id": "hamlet",
+    "nome": "Hamlet",
+    "categoria": "locais",
+    "x": 56.06,
+    "y": 68.68,
+    "grade": "I6",
+    "descricao": "Área urbanizada a leste de Grassrivers. A via 35 passa a nordeste da inscrição."
+  },
+  {
+    "id": "watson-bay",
+    "nome": "Watson Bay",
+    "categoria": "locais",
+    "x": 43.05,
+    "y": 70.57,
+    "grade": "J4",
+    "descricao": "Recorte de costa ao sul de Grassrivers e a oeste de Hamlet."
+  },
+  {
+    "id": "key-lento",
+    "nome": "Key Lento",
+    "categoria": "locais",
+    "x": 56.86,
+    "y": 83.14,
+    "grade": "K6",
+    "descricao": "Na ligação entre o extremo sul do continente e as ilhas. Siga o desenho da via 1A."
+  },
+  {
+    "id": "southwind",
+    "nome": "Southwind",
+    "categoria": "locais",
+    "x": 33.24,
+    "y": 85.55,
+    "grade": "L3",
+    "descricao": "Na ilha a oeste da longa sequência de pontes da 1A, perto de Mile Zero."
+  },
+  {
+    "id": "mile-zero",
+    "nome": "Mile Zero Air Station",
+    "categoria": "aeroportos",
+    "x": 27.54,
+    "y": 86.98,
+    "grade": "L3",
+    "descricao": "Procure a pista no extremo sudoeste do mapa, ao lado de Southwind."
+  },
+  {
+    "id": "vcia",
+    "nome": "VCIA",
+    "categoria": "aeroportos",
+    "x": 56.6,
+    "y": 56.9,
+    "grade": "H6",
+    "descricao": "As pistas claras ficam a sudoeste de Vice City. É uma boa referência visual para localizar o centro urbano.",
+    "url": "locais/vice-city/index.html",
+    "tags": "Aeroporto Internacional de Vice City"
+  }
+]

@@ -1,16 +1,79 @@
 [
   {
+    "titulo": "GTA VI ganha trailer de lançamento com novas cenas",
+    "resumo": "Arquivo · A Rockstar Games publicou o trailer de lançamento de GTA VI. O vídeo apresenta novas cenas de Jason, Lucia e Leonida ao som de Flower in a Hurricane.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-trailer-de-lancamento/index.html",
+    "palavras": "Rockstar GTA VI gta vi trailer de lancamento"
+  },
+  {
+    "titulo": "GTA VI revela rádios com Bad Bunny, Lana Del Rey e mais artistas",
+    "resumo": "Arquivo · GTA VI revelou seis rádios apresentadas por Bad Bunny, Lana Del Rey, Burna Boy, Robyn, integrantes do Slayer e outros artistas. Conheça as estações confirmadas.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-radios-apresentadores/index.html",
+    "palavras": "Rockstar GTA VI gta vi radios apresentadores"
+  },
+  {
+    "titulo": "Vice City Collection de GTA VI: preço e conteúdo",
+    "resumo": "Arquivo · Conheça a Vice City Collection de GTA VI: preço, data de lançamento, todos os itens da caixa de colecionador e o aviso de que o jogo é vendido separadamente.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-vice-city-collection/index.html",
+    "palavras": "Rockstar GTA VI gta vi vice city collection"
+  },
+  {
+    "titulo": "Álbum de GTA VI terá 34 músicas originais",
+    "resumo": "Arquivo · Grand Theft Auto VI: The Album terá 34 músicas originais e será lançado em 19 de novembro de 2026. Veja artistas, singles, formatos e detalhes confirmados.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-album-34-faixas/index.html",
+    "palavras": "Rockstar GTA VI gta vi album 34 faixas"
+  },
+  {
     "titulo": "GTA VI ganha apresentação estendida de 26 minutos",
-    "resumo": "A Rockstar Games publicou Grand Theft Auto VI: An Extended Look, uma apresentação de 26 minutos e 48 segundos capturada inteiramente a partir de imagens in-game no PlayStation 5.",
+    "resumo": "Arquivo · Rockstar Games publica apresentação estendida de Grand Theft Auto VI com 26 minutos de imagens capturadas inteiramente no PlayStation 5.",
     "tipo": "notícias",
     "url": "noticias/gta-vi-apresentacao-estendida/index.html",
-    "palavras": "GTA 6 GTA VI Rockstar apresentação estendida extended look trailer gameplay PS5 vídeo"
+    "palavras": "Rockstar GTA VI gta vi apresentacao estendida"
+  },
+  {
+    "titulo": "Pré-venda de GTA VI: edições, bônus e Ultimate Edition",
+    "resumo": "Arquivo · Entenda a pré-venda de GTA VI, as diferenças entre as edições Standard e Ultimate, o Pacote Vintage Vice City, o bônus de GTA+ e o pré-carregamento.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-pre-venda-ultimate-edition/index.html",
+    "palavras": "Rockstar GTA VI gta vi pre venda ultimate edition"
   },
   {
     "titulo": "GTA VI será lançado em 19 de novembro de 2026",
-    "resumo": "Grand Theft Auto VI tem lançamento marcado para 19 de novembro de 2026 no PlayStation 5 e Xbox Series X|S.",
+    "resumo": "Arquivo · GTA VI será lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S. Entenda a nova data, os adiamentos, a pré-venda e o pré-carregamento.",
     "tipo": "notícias",
     "url": "noticias/gta-vi-lancamento-19-novembro-2026/index.html",
-    "palavras": "GTA 6 GTA VI lançamento data 19 novembro 2026 Rockstar PS5 PlayStation 5 Xbox Series X S pré-venda"
+    "palavras": "Rockstar GTA VI gta vi lancamento 19 novembro 2026"
+  },
+  {
+    "titulo": "Trailer 2 de GTA VI: análise, personagens e detalhes",
+    "resumo": "Arquivo · Veja o Trailer 2 de GTA VI e confira uma análise completa das cenas, da história de Jason e Lucia, dos personagens, locais de Leonida e detalhes confirmados.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-trailer-2/index.html",
+    "palavras": "Rockstar GTA VI gta vi trailer 2"
+  },
+  {
+    "titulo": "GTA VI foi adiado para maio de 2026: entenda o anúncio",
+    "resumo": "Arquivo · GTA VI foi adiado do outono de 2025 para 26 de maio de 2026. Relembre o anúncio da Rockstar, os motivos apresentados e a atualização posterior da data.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-adiado-maio-2026/index.html",
+    "palavras": "Rockstar GTA VI gta vi adiado maio 2026"
+  },
+  {
+    "titulo": "GTA VI teve lançamento previsto para o outono de 2025",
+    "resumo": "Arquivo · GTA VI teve lançamento previsto para o outono de 2025. Relembre quando a Take-Two anunciou essa janela, o que ela significava e como a data mudou.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-lancamento-outono-2025/index.html",
+    "palavras": "Rockstar GTA VI gta vi lancamento outono 2025"
+  },
+  {
+    "titulo": "Trailer 1 de GTA VI: análise completa e detalhes",
+    "resumo": "Arquivo · Assista ao Trailer 1 de GTA VI e confira uma análise completa de Lucia, Vice City, Leonida, redes sociais, veículos, animais e detalhes revelados.",
+    "tipo": "notícias",
+    "url": "noticias/gta-vi-trailer-1/index.html",
+    "palavras": "Rockstar GTA VI gta vi trailer 1"
   }
 ]

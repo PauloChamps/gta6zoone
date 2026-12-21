@@ -1,65 +1,65 @@
 [
   {
-    "titulo": "Guias de GTA VI",
-    "resumo": "Central de guias do GTA6Zoone com ajuda, dicas, passo a passo e conteúdos para jogadores de Grand Theft Auto VI.",
+    "titulo": "Guias de GTA 6: mapa, progresso e dinheiro",
+    "resumo": "Consulte os guias de GTA VI para se orientar no mapa, comparar ganhos, conferir uma pista e organizar a campanha.",
     "tipo": "guias",
     "url": "guias/index.html",
-    "palavras": "GTA 6 GTA VI guias guia dicas ajuda passo a passo Grand Theft Auto VI"
+    "palavras": "GTA 6 GTA VI guias"
   },
   {
-    "titulo": "Guias para Iniciantes em GTA VI",
-    "resumo": "Primeiros passos, controles, mapa, interface, progressão e ajuda para quem está começando em Grand Theft Auto VI.",
+    "titulo": "Primeiros passos em Leonida · GTA VI",
+    "resumo": "Como se orientar em Leonida, registrar uma descoberta e acompanhar a campanha sem antecipar a história de GTA VI.",
     "tipo": "guias",
     "url": "guias/iniciantes/index.html",
-    "palavras": "GTA 6 GTA VI iniciantes primeiros passos começar controles interface progressão dicas"
+    "palavras": "GTA 6 GTA VI guias iniciantes"
   },
   {
-    "titulo": "Dinheiro em GTA VI",
-    "resumo": "Guias sobre dinheiro, economia, ganhos, gastos e administração de recursos em Grand Theft Auto VI.",
+    "titulo": "Dinheiro em GTA VI: calcule o ganho líquido",
+    "resumo": "Compare o saldo antes e depois de uma atividade e descubra quanto sobrou por minuto, incluindo o tempo de deslocamento.",
     "tipo": "guias",
     "url": "guias/dinheiro/index.html",
-    "palavras": "GTA 6 GTA VI dinheiro ganhar dinheiro economia gastar economizar recursos"
+    "palavras": "GTA 6 GTA VI guias dinheiro calculadora lucro renda ganhos"
   },
   {
-    "titulo": "Guias de Missões de GTA VI",
-    "resumo": "Central de guias e passo a passo das missões de GTA VI, com objetivos, estratégias e informações verificadas.",
+    "titulo": "Como retomar uma missão sem perder a pista · GTA VI",
+    "resumo": "Use o texto do objetivo, a última ação e o mapa para identificar onde uma tentativa de missão de GTA VI mudou de rumo.",
     "tipo": "guias",
     "url": "guias/missoes/index.html",
-    "palavras": "GTA 6 GTA VI missões missoes missão missao passo a passo objetivos campanha estratégia"
+    "palavras": "GTA 6 GTA VI guias missoes"
   },
   {
-    "titulo": "Guias de Veículos de GTA VI",
-    "resumo": "Guias sobre carros, motos, embarcações e outros veículos de GTA VI, incluindo obtenção, localização e utilização.",
+    "titulo": "Como identificar um veículo e comparar custos · GTA VI",
+    "resumo": "Confira o nome do veículo, diferencie versões parecidas e calcule o resultado de uma venda sem confundir preço com lucro.",
     "tipo": "guias",
     "url": "guias/veiculos/index.html",
-    "palavras": "GTA 6 GTA VI veículos veiculos carros motos embarcações aeronaves localização obter"
+    "palavras": "GTA 6 GTA VI guias veiculos"
   },
   {
-    "titulo": "Guias de Armas de GTA VI",
-    "resumo": "Guias sobre armas e equipamentos de GTA VI, com informações sobre obtenção, localização, uso e comparativos.",
+    "titulo": "Armas de GTA VI: reconheça o item e a origem",
+    "resumo": "Distinga o nome de uma arma, o nome de um pacote e a forma de obtenção usando o exemplo de Hawk & Little Morgan Revolvers.",
     "tipo": "guias",
     "url": "guias/armas/index.html",
-    "palavras": "GTA 6 GTA VI armas arma equipamentos localização obter combate"
+    "palavras": "GTA 6 GTA VI guias armas"
   },
   {
-    "titulo": "Segredos de GTA VI",
-    "resumo": "Guias sobre segredos, mistérios, locais escondidos, interações ocultas e descobertas de Grand Theft Auto VI.",
+    "titulo": "Como conferir uma localização secreta em Leonida · GTA VI",
+    "resumo": "Compare uma pista com o mapa, escolha referências fixas e teste uma localização sem depender de um marcador solto.",
     "tipo": "guias",
     "url": "guias/segredos/index.html",
-    "palavras": "GTA 6 GTA VI segredos segredo mistérios misterios escondidos locais secretos descobertas"
+    "palavras": "GTA 6 GTA VI guias segredos"
   },
   {
-    "titulo": "Easter Eggs de GTA VI",
-    "resumo": "Guias sobre Easter Eggs, referências, homenagens, piadas internas e detalhes escondidos encontrados em GTA VI.",
+    "titulo": "Como reconhecer uma referência em GTA VI",
+    "resumo": "Diferencie uma semelhança visual de uma referência verificável em Vice City e saiba quais detalhes registrar.",
     "tipo": "guias",
     "url": "guias/easter-eggs/index.html",
-    "palavras": "GTA 6 GTA VI easter eggs referências referencias homenagens detalhes escondidos segredos"
+    "palavras": "GTA 6 GTA VI guias easter eggs"
   },
   {
-    "titulo": "Guia para completar GTA VI em 100%",
-    "resumo": "Central de conclusão de GTA VI com requisitos, missões, atividades, colecionáveis e tudo o que for necessário para completar o jogo em 100%.",
+    "titulo": "Guia 100%: organize o que falta na campanha · GTA VI",
+    "resumo": "Entenda a diferença entre seu checklist, a porcentagem da campanha e os objetivos da plataforma em GTA VI.",
     "tipo": "guias",
     "url": "guias/guia-100/index.html",
-    "palavras": "GTA 6 GTA VI 100% cem por cento completar jogo conclusão completionist missões atividades colecionáveis progresso"
+    "palavras": "GTA 6 GTA VI guias guia 100"
   }
 ]

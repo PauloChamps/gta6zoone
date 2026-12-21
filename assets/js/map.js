@@ -1,839 +1,139 @@
+/* Os marcadores ficam em assets/data/mapa.json.
+   x e y são percentuais medidos da esquerda e do topo da imagem inteira. */
 (async () => {
-
-  const view = document.querySelector('.map-viewport');
-  const canvas = document.querySelector('.map-canvas');
-
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+  const view = $('.map-viewport'), canvas = $('.map-canvas');
   if (!view || !canvas) return;
-
-
-  const root =
-    document.documentElement.dataset.root || './';
-
-  const searchInput =
-    document.querySelector('[data-map-search]');
-
-  const filterButtons = [
-    ...document.querySelectorAll('[data-map-category]')
-  ];
-
-  const filtersToggle =
-    document.querySelector('[data-map-filters-toggle]');
-
-  const filtersPanel =
-    document.querySelector('.map-filters');
-
-  const detail =
-    document.querySelector('[data-map-detail]');
-
-
-  /* =========================================================
-     ESTADO DO MAPA
-  ========================================================= */
-
-  let scale = 1;
-  let tx = 0;
-  let ty = 0;
-
-  let drag = false;
-
-  let last = {
-    x: 0,
-    y: 0
+  const root = document.documentElement.dataset.root || './';
+  const search = $('[data-map-search]'), panel = $('[data-map-detail]');
+  const total = $('#map-summary'), list = $('.map-results');
+  const normal = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const element = (tag, text, cls = '') => {
+    const node = document.createElement(tag);
+    node.textContent = text; node.className = cls;
+    return node;
   };
-
-  let pinRecords = [];
-
-  let selectedPinButton = null;
-
-  const activeCategories = new Set();
-
-
-  /* =========================================================
-     NORMALIZAÇÃO
-
-     Permite comparar:
-     Colecionáveis
-     colecionaveis
-
-     Easter Eggs
-     easter-eggs
-     eastereggs
-  ========================================================= */
-
-  const normalize = text =>
-
-    String(text ?? '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLocaleLowerCase('pt-BR')
-      .replace(/[^a-z0-9]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-
-  const compact = text =>
-    normalize(text).replace(/\s+/g, '');
-
-
-  /* =========================================================
-     CATEGORIAS
-
-     Aceita singular ou plural no mapa.json.
-  ========================================================= */
-
-  const categoryAliases = new Map([
-
-    ['local', 'locais'],
-    ['locais', 'locais'],
-
-    ['missao', 'missoes'],
-    ['missoes', 'missoes'],
-
-    ['veiculo', 'veiculos'],
-    ['veiculos', 'veiculos'],
-
-    ['arma', 'armas'],
-    ['armas', 'armas'],
-
-    ['loja', 'lojas'],
-    ['lojas', 'lojas'],
-
-    ['propriedade', 'propriedades'],
-    ['propriedades', 'propriedades'],
-
-    ['atividade', 'atividades'],
-    ['atividades', 'atividades'],
-
-    ['colecionavel', 'colecionaveis'],
-    ['colecionaveis', 'colecionaveis'],
-
-    ['easteregg', 'eastereggs'],
-    ['eastereggs', 'eastereggs'],
-
-    ['segredo', 'segredos'],
-    ['segredos', 'segredos']
-
-  ]);
-
-
-  const categoryKey = value => {
-
-    const key = compact(value);
-
-    return categoryAliases.get(key) || key;
-
-  };
-
-
-  /* =========================================================
-     TRANSFORMAÇÃO DO MAPA
-  ========================================================= */
-
-  const renderMap = () => {
-
-    canvas.style.transform =
-      `translate(${tx}px, ${ty}px) scale(${scale})`;
-
-  };
-
-
-  const zoom = amount => {
-
-    scale = Math.min(
-      3,
-      Math.max(
-        1,
-        scale + amount
-      )
-    );
-
-
-    if (scale === 1) {
-
-      tx = 0;
-      ty = 0;
-
-    }
-
-
-    renderMap();
-
-  };
-
-
-  /* =========================================================
-     ZOOM
-  ========================================================= */
-
-  document
-    .querySelector('[data-zoom-in]')
-    ?.addEventListener(
-      'click',
-      () => zoom(.25)
-    );
-
-
-  document
-    .querySelector('[data-zoom-out]')
-    ?.addEventListener(
-      'click',
-      () => zoom(-.25)
-    );
-
-
-  document
-    .querySelector('[data-map-reset]')
-    ?.addEventListener(
-      'click',
-      () => {
-
-        scale = 1;
-
-        tx = 0;
-        ty = 0;
-
-        renderMap();
-
-      }
-    );
-
-
-  view.addEventListener(
-    'wheel',
-    event => {
-
-      event.preventDefault();
-
-      zoom(
-        event.deltaY < 0
-          ? .15
-          : -.15
-      );
-
-    },
-    {
-      passive: false
-    }
-  );
-
-
-  /* =========================================================
-     PAN / ARRASTAR
-  ========================================================= */
-
-  view.addEventListener(
-    'pointerdown',
-    event => {
-
-      if (
-        event.pointerType === 'mouse' &&
-        event.button !== 0
-      ) {
-        return;
-      }
-
-
-      drag = true;
-
-      last = {
-        x: event.clientX,
-        y: event.clientY
-      };
-
-
-      try {
-
-        view.setPointerCapture(
-          event.pointerId
-        );
-
-      } catch {}
-
-    }
-  );
-
-
-  view.addEventListener(
-    'pointermove',
-    event => {
-
-      if (
-        !drag ||
-        scale === 1
-      ) {
-        return;
-      }
-
-
-      tx +=
-        event.clientX -
-        last.x;
-
-      ty +=
-        event.clientY -
-        last.y;
-
-
-      last = {
-        x: event.clientX,
-        y: event.clientY
-      };
-
-
-      renderMap();
-
-    }
-  );
-
-
-  const stopDragging = () => {
-    drag = false;
-  };
-
-
-  view.addEventListener(
-    'pointerup',
-    stopDragging
-  );
-
-  view.addEventListener(
-    'pointercancel',
-    stopDragging
-  );
-
-  view.addEventListener(
-    'lostpointercapture',
-    stopDragging
-  );
-
-
-  /* =========================================================
-     DETALHES
-
-     Nada de innerHTML com dados do JSON.
-     Todo conteúdo dinâmico usa textContent.
-  ========================================================= */
-
-  const showDetail = (
-    badgeText,
-    titleText,
-    descriptionText
-  ) => {
-
-    if (!detail) return;
-
-
-    const fragment =
-      document.createDocumentFragment();
-
-
-    const status =
-      document.createElement('div');
-
-    status.className =
-      'map-detail-status';
-
-
-    const badge =
-      document.createElement('span');
-
-    badge.className = 'badge';
-
-    badge.textContent =
-      badgeText || 'MAPA';
-
-
-    status.appendChild(badge);
-
-
-    const title =
-      document.createElement('h2');
-
-    title.textContent =
-      titleText;
-
-
-    const paragraph =
-      document.createElement('p');
-
-    paragraph.className =
-      'muted';
-
-    paragraph.textContent =
-      descriptionText;
-
-
-    fragment.append(
-      status,
-      title,
-      paragraph
-    );
-
-
-    detail.replaceChildren(
-      fragment
-    );
-
-  };
-
-
-  const showPinDetail = pin => {
-
-    const category =
-      String(
-        pin.categoria ||
-        'MAPA'
-      ).toUpperCase();
-
-
-    showDetail(
-      category,
-      String(
-        pin.nome ||
-        'Marcador'
-      ),
-      String(
-        pin.descricao ||
-        'Sem descrição disponível.'
-      )
-    );
-
-  };
-
-
-  /* =========================================================
-     PESQUISA + FILTROS
-  ========================================================= */
-
-  const applyFilters = () => {
-
-    const rawQuery =
-      searchInput?.value || '';
-
-
-    const query =
-      normalize(rawQuery);
-
-    const compactQuery =
-      compact(rawQuery);
-
-
-    let visibleCount = 0;
-
-
-    pinRecords.forEach(record => {
-
-      const matchesCategory =
-
-        activeCategories.size === 0 ||
-
-        activeCategories.has(
-          record.category
-        );
-
-
-      const matchesSearch =
-
-        !query ||
-
-        record.searchText.includes(
-          query
-        ) ||
-
-        record.compactSearchText.includes(
-          compactQuery
-        );
-
-
-      const visible =
-        matchesCategory &&
-        matchesSearch;
-
-
-      record.button.hidden =
-        !visible;
-
-
-      if (visible) {
-        visibleCount++;
-      }
-
-    });
-
-
-    /* Marcador selecionado ficou escondido */
-
-    if (
-      selectedPinButton &&
-      selectedPinButton.hidden
-    ) {
-
-      selectedPinButton = null;
-
-    }
-
-
-    /* Nenhum pin cadastrado */
-
-    if (pinRecords.length === 0) {
-
-      showDetail(
-        'MAPA',
-        'Marcadores em preparação',
-        'Ainda não há marcadores cadastrados no mapa. Eles serão adicionados conforme as localizações puderem ser verificadas.'
-      );
-
-      return;
-
-    }
-
-
-    /* Há pins, mas nenhum corresponde */
-
-    if (visibleCount === 0) {
-
-      showDetail(
-        'MAPA',
-        'Nenhum marcador encontrado',
-        'Nenhum marcador corresponde à pesquisa e aos filtros selecionados. Tente outro termo ou desative algum filtro.'
-      );
-
-      return;
-
-    }
-
-
-    /* Nenhum pin específico selecionado */
-
-    if (!selectedPinButton) {
-
-      const message =
-
-        visibleCount === 1
-
-          ? '1 marcador está disponível. Selecione o marcador no mapa para visualizar suas informações.'
-
-          : `${visibleCount} marcadores estão disponíveis. Selecione um marcador no mapa para visualizar suas informações.`;
-
-
-      showDetail(
-        'MAPA',
-        'Detalhes',
-        message
-      );
-
-    }
-
-  };
-
-
-  /* =========================================================
-     PESQUISA
-  ========================================================= */
-
-  searchInput?.addEventListener(
-    'input',
-    applyFilters
-  );
-
-
-  /* =========================================================
-     FILTROS
-  ========================================================= */
-
-  filterButtons.forEach(button => {
-
-    button.addEventListener(
-      'click',
-      () => {
-
-        const category =
-          categoryKey(
-            button.dataset.mapCategory
-          );
-
-
-        if (!category) return;
-
-
-        if (
-          activeCategories.has(
-            category
-          )
-        ) {
-
-          activeCategories.delete(
-            category
-          );
-
-          button.classList.remove(
-            'is-active'
-          );
-
-          button.setAttribute(
-            'aria-pressed',
-            'false'
-          );
-
-        } else {
-
-          activeCategories.add(
-            category
-          );
-
-          button.classList.add(
-            'is-active'
-          );
-
-          button.setAttribute(
-            'aria-pressed',
-            'true'
-          );
-
-        }
-
-
-        selectedPinButton = null;
-
-        applyFilters();
-
-      }
-    );
-
-  });
-
-
-  /* =========================================================
-     ABRIR / FECHAR FILTROS
-  ========================================================= */
-
-  filtersToggle?.addEventListener(
-    'click',
-    () => {
-
-      if (!filtersPanel) return;
-
-
-      const opened =
-        filtersPanel.classList.toggle(
-          'open'
-        );
-
-
-      filtersToggle.setAttribute(
-        'aria-expanded',
-        String(opened)
-      );
-
-    }
-  );
-
-
-  /* =========================================================
-     CARREGAR MAPA.JSON
-  ========================================================= */
-
+  let records;
   try {
-
-    const response = await fetch(
-      `${root}assets/data/mapa.json`
-    );
-
-
-    if (!response.ok) {
-
-      throw new Error(
-        `Erro HTTP ${response.status}`
-      );
-
-    }
-
-
-    const pins =
-      await response.json();
-
-
-    if (!Array.isArray(pins)) {
-
-      throw new Error(
-        'mapa.json precisa conter um array.'
-      );
-
-    }
-
-
-    pins.forEach(pin => {
-
-      if (
-        !pin ||
-        typeof pin !== 'object' ||
-        !pin.nome ||
-        pin.x == null ||
-        pin.y == null
-      ) {
-
-        return;
-
-      }
-
-
-      const button =
-        document.createElement(
-          'button'
-        );
-
-
-      button.type = 'button';
-
-      button.className =
-        'map-pin';
-
-
-      button.style.setProperty(
-        '--x',
-        String(pin.x)
-      );
-
-
-      button.style.setProperty(
-        '--y',
-        String(pin.y)
-      );
-
-
-      button.dataset.category =
-        String(
-          pin.categoria || ''
-        );
-
-
-      button.setAttribute(
-        'aria-label',
-        String(pin.nome)
-      );
-
-
-      const pinVisual =
-        document.createElement(
-          'span'
-        );
-
-      pinVisual.textContent =
-        'Pin';
-
-
-      button.appendChild(
-        pinVisual
-      );
-
-
-      /* Não inicia o arrasto ao clicar num pin */
-
-      button.addEventListener(
-        'pointerdown',
-        event => {
-
-          event.stopPropagation();
-
-        }
-      );
-
-
-      button.addEventListener(
-        'click',
-        event => {
-
-          event.stopPropagation();
-
-          selectedPinButton =
-            button;
-
-          showPinDetail(pin);
-
-        }
-      );
-
-
-      const tags =
-
-        Array.isArray(pin.tags)
-
-          ? pin.tags.join(' ')
-
-          : String(
-              pin.tags || ''
-            );
-
-
-      const palavras =
-
-        Array.isArray(pin.palavras)
-
-          ? pin.palavras.join(' ')
-
-          : String(
-              pin.palavras || ''
-            );
-
-
-      const searchableSource = `
-        ${pin.nome || ''}
-        ${pin.descricao || ''}
-        ${pin.categoria || ''}
-        ${tags}
-        ${palavras}
-      `;
-
-
-      pinRecords.push({
-
-        pin,
-
-        button,
-
-        category:
-          categoryKey(
-            pin.categoria
-          ),
-
-        searchText:
-          normalize(
-            searchableSource
-          ),
-
-        compactSearchText:
-          compact(
-            searchableSource
-          )
-
-      });
-
-
-      canvas.appendChild(
-        button
-      );
-
-    });
-
-
-    applyFilters();
-
-
-  } catch (error) {
-
-    console.error(
-      'Erro ao carregar mapa.json:',
-      error
-    );
-
-
-    showDetail(
-      'MAPA',
-      'Não foi possível carregar os marcadores',
-      'O índice do mapa não pôde ser carregado. Tente novamente mais tarde.'
-    );
-
+    const res = await fetch(root+'assets/data/mapa.json');
+    if (!res.ok) throw new Error('Dados indisponíveis');
+    records = (await res.json()).filter(p => p.nome && p.id && p.categoria && [p.x,p.y].every(n => Number.isFinite(n) && n>=0 && n<=100));
+    if (!records.length) throw new Error('Sem dados');
+  } catch {
+    total.textContent = 'Para usar os marcadores, abra o site por HTTP ou HTTPS. A imagem e as páginas das regiões continuam disponíveis.';
+    return;
   }
-
-
+  $('#controles-mapa').hidden = false;
+  const titles = {locais:'Locais',condados:'Condados',aeroportos:'Aeroportos',armas:'Armas',missoes:'Missões',
+    veiculos:'Veículos',propriedades:'Propriedades',atividades:'Atividades',colecionaveis:'Colecionáveis',
+    lojas:'Lojas',segredos:'Segredos','easter-eggs':'Easter eggs'};
+  const filters = new Map(), active = new Set();
+  let selected = null, zoom = 1, cx = .5, cy = .5, start;
+  const limit = n => Math.max(.5/zoom,Math.min(1-.5/zoom,n));
+  function draw() {
+    cx = limit(cx); cy = limit(cy);
+    canvas.style.transform = 'translate('+(50-cx*zoom*100)+'%,'+(50-cy*zoom*100)+'%) scale('+zoom+')';
+    canvas.style.setProperty('--inverso', 1/zoom);
+    view.classList.toggle('ampliado',zoom>1);
+    $('[data-zoom-out]').disabled = zoom<=1;
+    $('[data-zoom-in]').disabled = zoom>=5;
+  }
+  function changeZoom(amount) {
+    zoom = Math.min(5,Math.max(1,zoom+amount));
+    draw();
+  }
+  $('[data-zoom-in]').onclick = () => changeZoom(.5);
+  $('[data-zoom-out]').onclick = () => changeZoom(-.5);
+  view.addEventListener('wheel', e => {
+    if (!e.shiftKey) return;
+    e.preventDefault(); changeZoom(e.deltaY < 0 ? .25 : -.25);
+  },{passive:false});
+  view.addEventListener('pointerdown', e => {
+    if (zoom === 1 || !e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+    start = {x:e.clientX,y:e.clientY,cx,cy,id:e.pointerId};
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove', e => {
+    if (start?.id !== e.pointerId) return;
+    cx = start.cx + (start.x-e.clientX)/view.clientWidth/zoom;
+    cy = start.cy + (start.y-e.clientY)/view.clientHeight/zoom; draw();
+  });
+  view.addEventListener('lostpointercapture', () => {start = null;});
+  view.addEventListener('keydown', e => {
+    const keys = {ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if (zoom===1 || !Object.hasOwn(keys,e.key)) return;
+    e.preventDefault(); cx+=keys[e.key][0]*.15/zoom; cy+=keys[e.key][1]*.15/zoom; draw();
+  });
+  const pointUrl = p => location.pathname+location.search+(p?'#'+p.id:'');
+  function select(p, write = true) {
+    selected = p;
+    for (const q of records) {
+      [q.pin,q.row].forEach(b=>b.setAttribute('aria-pressed',String(p===q)));
+    }
+    if (!p) {
+      panel.replaceChildren(element('h2','Explore Leonida'), element('p','Escolha um ponto na imagem ou na lista. Para ver uma área de perto, use + e arraste o mapa. A letra indica a linha e o número indica a coluna.'));
+    } else {
+      cx = p.x/100; cy = p.y/100; zoom = Math.max(zoom, 2); draw();
+      panel.replaceChildren(element('span',(titles[p.categoria]||p.categoria)+' · '+p.grade,'eyebrow'),
+        element('h2',p.nome),element('p',p.descricao));
+      if (p.url && /^[a-z0-9/-]+\/index\.html$/.test(p.url)) {
+        const a = element('a','Explorar na Wiki →','btn');
+        a.href = root + p.url; panel.append(a);
+      }
+    }
+    if (write && location.protocol !== 'file:') history.replaceState(null,'',pointUrl(p));
+  }
+  function apply() {
+    const term = normal(search.value);
+    const matches = [];
+    for (const p of records) {
+      const match = (!active.size || active.has(p.categoria)) && p.terms.includes(term);
+      p.pin.hidden = p.row.hidden = !match;
+      if (match) matches.push(p);
+    }
+    for (const [k,b] of filters) {
+      const on = active.has(k);
+      b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',String(on));
+    }
+    total.textContent = matches.length ? matches.length+' de '+records.length+' pontos' : 'Nenhum resultado. Remova os filtros ou tente outro nome.';
+    if (selected && !matches.includes(selected)) select(null);
+    if (term && matches.length === 1) select(matches[0]);
+    else if (!selected) { zoom = 1; draw(); }
+  }
+  for (const p of records) {
+    const category = p.categoria;
+    if (!filters.has(category)) {
+      const b = element('button',titles[category]||category,'filter');
+      b.type='button'; b.dataset.mapCategory = category;
+      b.onclick = () => {
+        if (active.has(category)) active.delete(category); else active.add(category);
+        select(null); apply();
+      };
+      filters.set(category,b); $('#map-filters').append(b);
+    }
+    p.terms = normal([p.nome,p.grade,p.categoria,titles[p.categoria],p.tags||''].join(' '));
+    p.pin = element('button','','map-pin');
+    p.pin.style.setProperty('--x',p.x); p.pin.style.setProperty('--y',p.y);
+    p.pin.title=p.nome; p.pin.setAttribute('aria-label',p.nome);
+    p.row = element('button',p.grade+' · '+p.nome);
+    for (const b of [p.pin,p.row]) {
+      b.type='button'; b.onclick = () => {
+        select(p);
+        if (matchMedia('(max-width:849px)').matches) {
+          (b===p.pin?panel.parentElement:view).scrollIntoView({block:'nearest'});
+        }
+      };
+    }
+    canvas.append(p.pin); list.append(p.row);
+  }
+  search.oninput = () => { select(null); apply(); };
+  function reset(readHash) {
+    const target = readHash && records.find(p => p.id===location.hash.slice(1));
+    active.clear(); search.value = ''; zoom = 1; select(null,!readHash); apply();
+    if (target) { select(target,false); $('#controles-mapa').scrollIntoView(); }
+  }
+  $('[data-map-reset]').onclick = () => reset(false);
+  window.addEventListener('hashchange',()=>reset(true));
+  reset(true);
 })();
