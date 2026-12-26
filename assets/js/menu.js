@@ -32,6 +32,7 @@
       ['Easter eggs', 'guias/easter-eggs/'],
       ['Guia 100%', 'guias/guia-100/']
     ]],
+    ['Troféus', 'trofeus/'],
     ['Ferramentas', 'ferramentas/'],
     ['Pesquisar', 'buscar/']
   ];
