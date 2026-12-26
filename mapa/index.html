@@ -5532,7 +5532,7 @@ try{personal=JSON.parse(localStorage.getItem(LS_PERSONAL)||"[]");}catch(e){perso
 function saveFound(){try{localStorage.setItem(LS_FOUND,JSON.stringify(Array.from(found)));}catch(e){}}
 function savePersonal(){try{localStorage.setItem(LS_PERSONAL,JSON.stringify(personal));}catch(e){}}
 var cluster=L.markerClusterGroup({chunkedLoading:true,chunkInterval:60,chunkDelay:25,maxClusterRadius:55,
- disableClusteringAtZoom:6,spiderfyOnMaxZoom:true,showCoverageOnHover:false,animate:false,
+ disableClusteringAtZoom:0,spiderfyOnMaxZoom:false,showCoverageOnHover:false,animate:false,
  iconCreateFunction:function(cl){
   var n=cl.getChildCount(),size=n<10?34:(n<100?42:52);
   return L.divIcon({className:"",iconSize:[size,size],iconAnchor:[size/2,size/2],
