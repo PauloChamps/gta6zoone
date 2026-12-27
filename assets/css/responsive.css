@@ -1,1 +1,12 @@
 @media(max-width:360px){.container{width:min(100% - 1.2rem,var(--container-width))}.section{padding:2rem 0}.search-bar{flex-direction:column}.btn{width:100%}}
+/* Auditoria final 27/12/2026: mobile sem corte lateral */
+html,body{overflow-x:clip}
+img,iframe,video,table{max-width:100%}
+iframe{border:0}
+@media(max-width:640px){
+  h1{font-size:clamp(1.6rem,8vw,2.4rem);line-height:1.15;overflow-wrap:break-word}
+  h2{overflow-wrap:break-word}
+  .btn,a.btn,button{white-space:normal;overflow-wrap:break-word}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  pre,code{white-space:pre-wrap;overflow-wrap:break-word}
+}
