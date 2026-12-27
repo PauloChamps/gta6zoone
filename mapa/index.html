@@ -25,9 +25,9 @@
 <style>
 :root{--bg:#11111e;--card:#1b1b2c;--stroke:#303044;--hi:#ff5699;--soft:#ff88b5;--dim:#b1b0c7;--f:#f7f6fe;--radius:14px}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#2c68a6;color:var(--f);overflow:hidden}
-#map{position:fixed;inset:0;background:#2c68a6}.leaflet-container{background:#2c68a6;font:inherit}
-#panel{position:fixed;z-index:1000;top:12px;left:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:rgba(17,17,30,.95);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:14px;scrollbar-width:thin}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#2c68a6;color:var(--f);overflow-x:hidden}
+#map{position:relative;height:100dvh;background:#2c68a6}.leaflet-container{background:#2c68a6;font:inherit}
+#panel{position:absolute;z-index:1000;top:12px;left:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:rgba(17,17,30,.95);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:14px;scrollbar-width:thin}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800}.brand a{color:var(--f);text-decoration:none}.brand .z{color:var(--hi)}
 #panel h1{font-size:19px;line-height:1.2;margin:6px 34px 4px 0}
 #panel h1 .grad{background:linear-gradient(90deg,#ffb300,var(--hi));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -101,6 +101,13 @@ label.row input{accent-color:var(--hi);width:16px;height:16px}
 .regionPin span{transform:rotate(45deg);font-size:14px;line-height:1}
 .marker-cluster{background:none!important}
 .marker-cluster div{background:none!important}
+.map-guide{background:var(--bg);padding:48px 20px 56px}
+.map-guide-inner{max-width:880px;margin:0 auto}
+.map-guide h2{font-size:26px;line-height:1.25;margin:0 0 14px}
+.map-guide h3{font-size:19px;margin:28px 0 8px}
+.map-guide p{color:var(--dim);font-size:16px;line-height:1.75;margin:0 0 14px}
+.map-guide a{color:var(--soft);text-underline-offset:.2em}
+.map-guide .map-spoiler{border:1px solid var(--hi);border-radius:var(--radius);background:var(--card);color:var(--f);padding:14px 16px}
 @media (max-width:640px){#panel{top:8px;left:8px;width:min(340px,calc(100vw - 16px));max-height:72dvh}}
 </style>
 </head>
@@ -110,7 +117,7 @@ label.row input{accent-color:var(--hi);width:16px;height:16px}
   <button id="togglePanel" aria-label="Mostrar ou esconder painel" title="Mostrar/esconder painel">–</button>
   <div class="brand"><a href="../">GTA6<span class="z">Zoone</span></a></div>
   <h1>Mapa Completo do <span class="grad">GTA 6</span></h1>
-  <p class="sub">Leonida e Vice City com zoom nítido e <strong>10.810</strong> pontos. Explore, filtre e marque o que já encontrou — fica salvo neste navegador.</p>
+  <p class="sub">Leonida e Vice City com zoom nítido e <strong>10.810</strong> pontos. Explore, filtre e marque o que já encontrou — fica salvo neste navegador. Role para baixo para o guia do mapa.</p>
   <div class="body">
     <div class="search"><input id="searchInput" type="search" placeholder="Buscar em Leonida: local, segredo, veículo…" aria-label="Buscar ponto no mapa" autocomplete="off"></div>
     <div id="status" role="status">Carregando pontos…</div>
@@ -183,6 +190,23 @@ label.row input{accent-color:var(--hi);width:16px;height:16px}
     </div>
   </div>
 </aside>
+
+<main class="map-guide" aria-label="Guia do mapa interativo">
+  <div class="map-guide-inner">
+    <h2>Como usar o mapa interativo de Leonida</h2>
+    <p class="map-spoiler"><strong>Aviso de spoiler:</strong> este mapa reúne pontos de segredos, easter eggs, colecionáveis e locais de GTA 6. Se você prefere descobrir Leonida jogando, explore apenas as categorias que não estragam a surpresa — ou volte aqui depois de avançar no jogo. Posições marcadas pela comunidade são aproximadas, e qualquer ponto sem confirmação deve ser tratado como rumor até ser verificado.</p>
+    <p>O mapa acima reúne <strong>10.810 pontos</strong> de Leonida e Vice City em <strong>54 categorias</strong>, com zoom nítido para você sair da visão geral da região e chegar ao quarteirão, à praia ou à estrada onde um ponto está marcado. Entre as categorias estão pacotes escondidos, segredos, easter eggs, colecionáveis, veículos, armas e locais — incluindo séries como cartas, flamingos, murais, meteoritos, relógios de luxo e tesouros, detalhadas nas páginas de <a href="../colecionaveis/index.html">colecionáveis</a>.</p>
+    <h3>Filtre antes de explorar</h3>
+    <p>Com tantos pontos, o segredo é filtrar. No painel, os botões rápidos mostram os <strong>Destaques</strong> — casas seguras, hotéis, edifícios, natureza e easter eggs —, só os <strong>Colecionáveis</strong>, <strong>Todos</strong> os pontos ou <strong>Nenhum</strong>, para você montar a sua seleção do zero. Na lista de categorias, marque as que quer ver ou use o botão “Só” para manter uma única categoria na tela; as categorias com estrela contam para a conclusão. Você ainda pode limitar por região ou distrito, série de cards e tipo de veículo ou arma, e buscar um ponto pelo nome no topo do painel. O botão “Ver no mapa” enquadra a seleção, e a aba Lista mostra os mesmos pontos em lista.</p>
+    <p>Links de outras páginas do GTA6Zoone já abrem este mapa filtrado: as fichas de <a href="../veiculos/index.html">veículos</a> e de <a href="../armas/index.html">armas</a>, por exemplo, apontam para cá com o parâmetro de tipos na URL, de modo que você cai direto nos pins daquela categoria, sem precisar refazer a seleção. O mesmo vale para as páginas de colecionáveis, que abrem o mapa só com a série correspondente.</p>
+    <h3>Marque o que já encontrou</h3>
+    <p>Ao abrir um ponto, você pode marcá-lo como encontrado; o progresso fica salvo neste navegador e aparece na aba Salvos, com o total e o avanço por categoria. Combine isso com “Ocultar encontrados” para enxergar apenas o que falta e fechar uma categoria sem revisitar lugares resolvidos. Para descobertas suas, crie um <strong>pin pessoal</strong> com nome e nota na aba Salvos e toque no lugar exato; ele fica neste navegador e entra no backup.</p>
+    <p>Como o progresso vive no navegador, exporte o backup de vez em quando na aba Salvos: ele permite importar encontrados e pins pessoais depois, inclusive em outro dispositivo. Apagar o progresso ali apaga também os pins, então exporte antes. Para metas fora do mapa, as <a href="../ferramentas/index.html">ferramentas</a> têm checklists com backup próprio.</p>
+    <h3>Sobre este mapa</h3>
+    <p>Este é um mapa de fãs, não oficial, sem afiliação com a Rockstar Games ou a Take-Two Interactive. Os tiles e os pontos vêm de projetos comunitários creditados no painel, com adaptação do GTA6Zoone, e as posições podem conter imprecisões — confira sempre no jogo antes de dar um ponto como definitivo. Se algo parecer errado ou desatualizado, trate a marcação como referência aproximada, não como confirmação oficial.</p>
+  </div>
+</main>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
